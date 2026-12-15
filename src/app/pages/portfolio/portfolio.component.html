@@ -4,13 +4,13 @@
 
     @for (project of profileData()?.projects; track $index) {
       <div class="project-card">
-        <div class="project-image" style="background-image: url('{{project.screenshot}}');"></div>
+        <div class="project-image" role="img" [attr.aria-label]="project.title + ' screenshot'" [style.background-image]="'url(' + project.screenshot + ')'"></div>
         <div class="project-content">
           <h3 class="project-title">{{project.title}}</h3>
           <p class="project-description">
             {{project.info}}
           </p>
-          <a href="{{project.website}}" class="project-link" target="_blank">View Project</a>
+          <a href="{{project.website}}" class="project-link" target="_blank" rel="noopener noreferrer">View Project</a>
         </div>
       </div>
     }
