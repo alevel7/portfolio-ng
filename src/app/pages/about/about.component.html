@@ -9,11 +9,11 @@
       fragment="contact">Contact me</a>
   </div>
   <div class="hidden md:block my-image bg-blend-mode">
-    <img class="portfolio-image  object-cover rounded-full" src="images/portfolio-image.jpg" alt="">
+    <img class="portfolio-image  object-cover rounded-full" src="images/portfolio-image.jpg" alt="Portrait of {{profileData.firstName}} {{profileData.lastName}}">
   </div>
   <div class="p-3 flex gap-3 mt-3 md:m-0 md:flex-col md:justify-end md:h-80">
     <div class=" hidden md:block md:w-[2px] md:h-[70px] border border-[#ffc86b] m-auto"></div>
-    <a href="{{socials()?.linkedin}}" target="_blank">
+    <a href="{{socials()?.linkedin}}" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
       <svg class="w-6 h-6 text-gray-300 dark:text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
         width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
         <path fill-rule="evenodd"
@@ -22,7 +22,7 @@
         <path d="M7.2 8.809H4V19.5h3.2V8.809Z" />
       </svg>
     </a>
-    <a href="{{socials()?.github}}" target="_blank">
+    <a href="{{socials()?.github}}" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
       <svg class="w-6 h-6 text-gray-300 dark:text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
         width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
         <path fill-rule="evenodd"
@@ -31,7 +31,7 @@
       </svg>
 
     </a>
-    <a href="{{socials()?.twitter}}" target="_blank">
+    <a href="{{socials()?.twitter}}" target="_blank" rel="noopener noreferrer" aria-label="Twitter">
       <svg class="w-6 h-6 text-gray-300 dark:text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
         width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
         <path fill-rule="evenodd"
@@ -60,7 +60,7 @@
     </p>
   </div>
 
-  <app-skills id-="skills"/>
+  <app-skills id="skills"/>
 
 </section>
 <app-portfolio id="portfolio" [role]="role"/>

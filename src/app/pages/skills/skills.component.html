@@ -4,14 +4,14 @@
     @for (skills of profileData()?.skills?.frontend; track $index) {
     <li
       class="bg-primary p-2 rounded-md flex flex-col gap-2 justify-center items-center cursor-pointer hover:bg-secondary">
-      <img [src]="skills.logo" alt="" srcset="" class=size-20>
+      <img [src]="skills.logo" [alt]="skills.name + ' logo'" loading="lazy" class="size-20">
       <p class=" text-white text-center">{{skills.name}}</p>
     </li>
     }
     @for (skills of profileData()?.skills?.backend; track $index) {
     <li
       class="bg-primary p-2 rounded-md flex flex-col gap-2 justify-center items-center cursor-pointer hover:bg-secondary">
-      <img [src]="skills.logo" alt="" srcset="" class=size-20>
+      <img [src]="skills.logo" [alt]="skills.name + ' logo'" loading="lazy" class="size-20">
       <p class=" text-white text-center">{{skills.name}}</p>
     </li>
     }
