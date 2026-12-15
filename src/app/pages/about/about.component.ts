@@ -1,13 +1,12 @@
-import { NgClass } from '@angular/common';
-import { Component, computed, DestroyRef, inject, OnInit, Signal, signal } from '@angular/core';
+import { Component, DestroyRef, computed, inject } from '@angular/core';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterModule } from '@angular/router';
-import { PortfolioComponent } from "../portfolio/portfolio.component";
-import { ContactComponent } from "../contact/contact.component";
-import { ExperienceComponent } from "../experience/experience.component";
+import { map, tap } from 'rxjs';
 import { GeneralService } from '../../service/general.service';
+import { ContactComponent } from '../contact/contact.component';
+import { ExperienceComponent } from '../experience/experience.component';
+import { PortfolioComponent } from '../portfolio/portfolio.component';
 import { SkillsComponent } from '../skills/skills.component';
-import { Profile } from '../../service/model';
 
 @Component({
   selector: 'app-about',
@@ -16,24 +15,35 @@ import { Profile } from '../../service/model';
   templateUrl: './about.component.html',
   styleUrl: './about.component.scss'
 })
-export class AboutComponent{
-  activatedRoute = inject(ActivatedRoute);
-  destroyRef = inject(DestroyRef);
-  service = inject(GeneralService);
+export class AboutComponent {
+  private readonly activatedRoute = inject(ActivatedRoute);
+  private readonly destroyRef = inject(DestroyRef);
+  private readonly service = inject(GeneralService);
 
-  role = this.activatedRoute.snapshot.paramMap.get('role') as string;
-  profileData = toSignal(this.service.getData(this.role));
-  socials = computed(() => this.profileData()?.socials);
+  readonly role = toSignal(
+    this.activatedRoute.paramMap.pipe(
+      map((params) => (params.get('role') === 'frontend' ? 'frontend' : 'fullstack')),
+      tap((role) => this.service.setRole(role))
+    ),
+    { initialValue: 'fullstack' }
+  );
 
+  readonly profileData = this.service.profileData;
+  readonly socials = computed(() => this.profileData()?.socials);
 
   constructor() {
-    this.activatedRoute.fragment.pipe(takeUntilDestroyed(this.destroyRef))
+    this.activatedRoute.fragment
+      .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe((fragment) => {
-        if (fragment) this.jumpToSection(fragment);
-      })
+        if (fragment) {
+          this.jumpToSection(fragment);
+        }
+      });
   }
 
-  jumpToSection(section: string | null) {
-    if (section) document.getElementById(section)?.scrollIntoView({ behavior: 'smooth' });
+  jumpToSection(section: string | null): void {
+    if (section) {
+      document.getElementById(section)?.scrollIntoView({ behavior: 'smooth' });
+    }
   }
 }

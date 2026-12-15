@@ -1,8 +1,5 @@
-import { Component, DestroyRef, inject, Input } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
-import { Router } from '@angular/router';
+import { Component, inject, input } from '@angular/core';
 import { GeneralService } from '../../service/general.service';
-import { Observable, switchMap } from 'rxjs';
 
 @Component({
   selector: 'app-portfolio',
@@ -12,18 +9,19 @@ import { Observable, switchMap } from 'rxjs';
   styleUrl: './portfolio.component.scss'
 })
 export class PortfolioComponent {
-  @Input() role!: string | undefined;
-  service = inject(GeneralService);
+  readonly role = input<string | undefined>();
+  readonly isSection = input(false);
+  private readonly service = inject(GeneralService);
 
-  currentRole = this.role ?? this.service.currentRole()
+  readonly profileData = this.service.profileData;
 
-  profile = this.service.getData(this.currentRole as string)
-  profileData = toSignal(this.profile);
-
-  router = inject(Router)
-
-
-  goto() {
-    this.router.navigateByUrl('/portfolio')
+  splitTags(raw: string | undefined): string[] {
+    if (!raw) {
+      return [];
+    }
+    return raw
+      .split('|')
+      .map((tag) => tag.trim())
+      .filter(Boolean);
   }
 }

@@ -1,7 +1,5 @@
-import { AfterViewInit, Component, computed, ElementRef, inject, Input, OnInit, QueryList, Signal, ViewChildren } from '@angular/core';
+import { Component, computed, inject, input } from '@angular/core';
 import { GeneralService } from '../../service/general.service';
-import { toSignal } from '@angular/core/rxjs-interop';
-import { map, Observable, switchMap } from 'rxjs';
 
 @Component({
   selector: 'app-experience',
@@ -10,15 +8,21 @@ import { map, Observable, switchMap } from 'rxjs';
   templateUrl: './experience.component.html',
   styleUrl: './experience.component.scss'
 })
-export class ExperienceComponent  {
-  @Input() role!: string | undefined;
-  service = inject(GeneralService);
+export class ExperienceComponent {
+  readonly role = input<string | undefined>();
+  readonly isSection = input(false);
+  private readonly service = inject(GeneralService);
 
-  currentRole = this.role ?? this.service.currentRole()
+  readonly profileData = this.service.profileData;
+  readonly experiences = computed(() => this.profileData()?.experience ?? []);
 
-  profile = this.service.getData(this.currentRole as string)
-  profileData = toSignal(this.profile);
-  experiences = computed(() => this.profileData()?.experience);
-
-  timelineItems: Signal<QueryList<ElementRef>> = ViewChildren('timelineItem');
+  splitSkills(raw: string | undefined): string[] {
+    if (!raw) {
+      return [];
+    }
+    return raw
+      .split('|')
+      .map((skill) => skill.trim())
+      .filter(Boolean);
+  }
 }

@@ -1,52 +1,123 @@
-<fieldset class="bg-[#31333c] p-10 text-white contact">
-  <legend class="my-3 md:mb-10 text-2xl md:text-5xl font-secondary text-center">Contact Me</legend>
+<section class="py-16 md:py-24 contact" aria-labelledby="contact-heading">
+  <div class="section-container max-w-4xl">
+    <div class="surface-card p-6 sm:p-10 md:p-12 space-y-8">
+      <div class="text-center space-y-3 max-w-xl mx-auto">
+        <p class="section-eyebrow">05 / Get In Touch</p>
+        @if (isSection()) {
+          <h2 id="contact-heading" class="section-heading">Let&apos;s Work Together</h2>
+        } @else {
+          <h1 id="contact-heading" class="section-heading">Let&apos;s Work Together</h1>
+        }
+        <p class="text-sm sm:text-base text-ink-secondary">
+          Looking for a dedicated engineer to ship reliable frontend or full-stack products? Reach out directly via email, phone, or social links.
+        </p>
+      </div>
 
-  <div class="flex justify-center gap-3 ">
-    <p class="flex items-center justify-center gap-3 bg-primary p-3 rounded-md">
-      <svg class="w-6 h-6 text-gray-800 dark:text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
-        width="24" height="24" fill="none" viewBox="0 0 24 24">
-        <path stroke="currentColor" stroke-linecap="round" stroke-width="2"
-          d="m3.5 5.5 7.893 6.036a1 1 0 0 0 1.214 0L20.5 5.5M4 19h16a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1Z" />
-      </svg>
-      <span>kazeemtaiwo&#64;outlook.com</span>
-    </p>
-    <p class="flex items-center justify-center gap-3 bg-primary p-3">
-      <svg class="w-6 h-6 text-gray-800 dark:text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
-        width="24" height="24" fill="none" viewBox="0 0 24 24">
-        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-          d="M18.427 14.768 17.2 13.542a1.733 1.733 0 0 0-2.45 0l-.613.613a1.732 1.732 0 0 1-2.45 0l-1.838-1.84a1.735 1.735 0 0 1 0-2.452l.612-.613a1.735 1.735 0 0 0 0-2.452L9.237 5.572a1.6 1.6 0 0 0-2.45 0c-3.223 3.2-1.702 6.896 1.519 10.117 3.22 3.221 6.914 4.745 10.12 1.535a1.601 1.601 0 0 0 0-2.456Z" />
-      </svg>
-      <span>
-        +2348056965067
-      </span>
-    </p>
-  </div>
-  <div class="flex justify-center items-center gap-3 mt-5 bg-primary p-3 rounded-md">
-    <a href="{{socials()?.linkedin}}" target="_blank">
-      <svg class="w-6 h-6 text-gray-300 dark:text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
-        width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
-        <path fill-rule="evenodd"
-          d="M12.51 8.796v1.697a3.738 3.738 0 0 1 3.288-1.684c3.455 0 4.202 2.16 4.202 4.97V19.5h-3.2v-5.072c0-1.21-.244-2.766-2.128-2.766-1.827 0-2.139 1.317-2.139 2.676V19.5h-3.19V8.796h3.168ZM7.2 6.106a1.61 1.61 0 0 1-.988 1.483 1.595 1.595 0 0 1-1.743-.348A1.607 1.607 0 0 1 5.6 4.5a1.601 1.601 0 0 1 1.6 1.606Z"
-          clip-rule="evenodd" />
-        <path d="M7.2 8.809H4V19.5h3.2V8.809Z" />
-      </svg>
-    </a>
-    <a href="{{socials()?.github}}" target="_blank">
-      <svg class="w-6 h-6 text-gray-300 dark:text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
-        width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
-        <path fill-rule="evenodd"
-          d="M12.006 2a9.847 9.847 0 0 0-6.484 2.44 10.32 10.32 0 0 0-3.393 6.17 10.48 10.48 0 0 0 1.317 6.955 10.045 10.045 0 0 0 5.4 4.418c.504.095.683-.223.683-.494 0-.245-.01-1.052-.014-1.908-2.78.62-3.366-1.21-3.366-1.21a2.711 2.711 0 0 0-1.11-1.5c-.907-.637.07-.621.07-.621.317.044.62.163.885.346.266.183.487.426.647.71.135.253.318.476.538.655a2.079 2.079 0 0 0 2.37.196c.045-.52.27-1.006.635-1.37-2.219-.259-4.554-1.138-4.554-5.07a4.022 4.022 0 0 1 1.031-2.75 3.77 3.77 0 0 1 .096-2.713s.839-.275 2.749 1.05a9.26 9.26 0 0 1 5.004 0c1.906-1.325 2.74-1.05 2.74-1.05.37.858.406 1.828.101 2.713a4.017 4.017 0 0 1 1.029 2.75c0 3.939-2.339 4.805-4.564 5.058a2.471 2.471 0 0 1 .679 1.897c0 1.372-.012 2.477-.012 2.814 0 .272.18.592.687.492a10.05 10.05 0 0 0 5.388-4.421 10.473 10.473 0 0 0 1.313-6.948 10.32 10.32 0 0 0-3.39-6.165A9.847 9.847 0 0 0 12.007 2Z"
-          clip-rule="evenodd" />
-      </svg>
+      @if (profileData(); as profile) {
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="contact-card">
+            <div class="flex items-start gap-3.5 min-w-0">
+              <span class="contact-icon-wrap shrink-0" aria-hidden="true">
+                <svg class="size-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="m3.5 5.5 7.893 6.036a1 1 0 0 0 1.214 0L20.5 5.5M4 19h16a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1Z" />
+                </svg>
+              </span>
+              <div class="min-w-0 flex-1">
+                <p class="text-xs font-mono uppercase tracking-wider text-ink-muted">Email</p>
+                <a
+                  [href]="'mailto:' + profile.email"
+                  class="block truncate text-sm sm:text-base font-medium text-ink-primary hover:text-accent transition-colors no-underline mt-0.5"
+                >
+                  {{ profile.email }}
+                </a>
+              </div>
+            </div>
 
-    </a>
-    <a href="{{socials()?.twitter}}" target="_blank">
-      <svg class="w-6 h-6 text-gray-300 dark:text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
-        width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
-        <path fill-rule="evenodd"
-          d="M22 5.892a8.178 8.178 0 0 1-2.355.635 4.074 4.074 0 0 0 1.8-2.235 8.343 8.343 0 0 1-2.605.981A4.13 4.13 0 0 0 15.85 4a4.068 4.068 0 0 0-4.1 4.038c0 .31.035.618.105.919A11.705 11.705 0 0 1 3.4 4.734a4.006 4.006 0 0 0 1.268 5.392 4.165 4.165 0 0 1-1.859-.5v.05A4.057 4.057 0 0 0 6.1 13.635a4.192 4.192 0 0 1-1.856.07 4.108 4.108 0 0 0 3.831 2.807A8.36 8.36 0 0 1 2 18.184 11.732 11.732 0 0 0 8.291 20 11.502 11.502 0 0 0 19.964 8.5c0-.177 0-.349-.012-.523A8.143 8.143 0 0 0 22 5.892Z"
-          clip-rule="evenodd" />
-      </svg>
-    </a>
+            <button
+              type="button"
+              (click)="copyEmail(profile.email)"
+              class="shrink-0 inline-flex items-center gap-1.5 min-h-[36px] px-3 py-1.5 rounded-lg border border-surface-border bg-surface-base text-xs font-medium text-ink-secondary hover:border-accent/60 hover:text-accent transition-colors cursor-pointer"
+              [attr.aria-label]="copiedEmail() ? 'Email address copied' : 'Copy email address'"
+            >
+              @if (copiedEmail()) {
+                <svg class="size-3.5 text-emerald-400" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" />
+                </svg>
+                <span class="text-emerald-300">Copied</span>
+              } @else {
+                <svg class="size-3.5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 17.25v3.375c0 .621-.504 1.125-1.125 1.125h-9.75a1.125 1.125 0 0 1-1.125-1.125V7.875c0-.621.504-1.125 1.125-1.125H6.75a9.06 9.06 0 0 1 1.5.124m7.5 10.376h3.375c.621 0 1.125-.504 1.125-1.125V11.25c0-4.46-3.243-8.161-7.5-8.876a9.06 9.06 0 0 0-1.5-.124H9.375c-.621 0-1.125.504-1.125 1.125v3.5m7.5 10.375H9.375a1.125 1.125 0 0 1-1.125-1.125v-9.25m12 6.625v-1.875a3.375 3.375 0 0 0-3.375-3.375h-1.5a1.125 1.125 0 0 1-1.125-1.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H9.75" />
+                </svg>
+                <span>Copy</span>
+              }
+            </button>
+          </div>
+
+          <a [href]="'tel:' + profile.phone" class="contact-card no-underline group">
+            <div class="flex items-start gap-3.5 min-w-0">
+              <span class="contact-icon-wrap shrink-0" aria-hidden="true">
+                <svg class="size-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M18.427 14.768 17.2 13.542a1.733 1.733 0 0 0-2.45 0l-.613.613a1.732 1.732 0 0 1-2.45 0l-1.838-1.84a1.735 1.735 0 0 1 0-2.452l.612-.613a1.735 1.735 0 0 0 0-2.452L9.237 5.572a1.6 1.6 0 0 0-2.45 0c-3.223 3.2-1.702 6.896 1.519 10.117 3.22 3.221 6.914 4.745 10.12 1.535a1.601 1.601 0 0 0 0-2.456Z" />
+                </svg>
+              </span>
+              <div class="min-w-0">
+                <p class="text-xs font-mono uppercase tracking-wider text-ink-muted">Phone</p>
+                <p class="text-sm sm:text-base font-medium text-ink-primary group-hover:text-accent transition-colors mt-0.5">
+                  {{ profile.phone }}
+                </p>
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <div class="sr-only" aria-live="polite">
+          @if (copiedEmail()) {
+            Email address copied to clipboard.
+          }
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 border-t border-surface-border/70">
+          <p class="inline-flex items-center gap-2 text-sm text-ink-secondary">
+            <svg class="size-4 text-accent" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" />
+            </svg>
+            <span>Based in {{ profile.address }}</span>
+          </p>
+
+          @if (socials(); as s) {
+            <div class="flex items-center gap-2">
+              <a
+                [href]="s.linkedin"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="social-pill"
+                aria-label="LinkedIn profile (opens in new tab)"
+              >
+                LinkedIn
+              </a>
+              <a
+                [href]="s.github"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="social-pill"
+                aria-label="GitHub profile (opens in new tab)"
+              >
+                GitHub
+              </a>
+              <a
+                [href]="s.twitter"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="social-pill"
+                aria-label="X (Twitter) profile (opens in new tab)"
+              >
+                X / Twitter
+              </a>
+            </div>
+          }
+        </div>
+      }
+    </div>
   </div>
-</fieldset>
+</section>

@@ -1,2 +1,17 @@
-<app-navigation></app-navigation>
-<router-outlet />
+<div class="min-h-dvh flex flex-col bg-surface-base text-ink-primary">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <app-navigation />
+  <main id="main-content" tabindex="-1" class="flex-1 focus:outline-none">
+    <router-outlet />
+  </main>
+  <footer class="border-t border-surface-border bg-surface-raised/60 py-8 mt-auto">
+    <div class="section-container flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-ink-muted">
+      <p>
+        <span class="font-medium text-ink-primary">Taiwo Kazeem</span> · Software Engineer
+      </p>
+      <p class="font-mono text-xs">
+        Built with Angular &amp; Tailwind CSS · {{ currentYear }}
+      </p>
+    </div>
+  </footer>
+</div>

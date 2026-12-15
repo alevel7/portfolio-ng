@@ -1,6 +1,5 @@
-import { Component, inject, Input, OnInit } from '@angular/core';
+import { Component, computed, inject, input } from '@angular/core';
 import { GeneralService } from '../../service/general.service';
-import { toSignal } from '@angular/core/rxjs-interop';
 
 @Component({
   selector: 'app-skills',
@@ -9,11 +8,10 @@ import { toSignal } from '@angular/core/rxjs-interop';
   standalone: true
 })
 export class SkillsComponent {
-  @Input() role!: string | undefined;
-  service = inject(GeneralService);
+  readonly role = input<string | undefined>();
+  private readonly service = inject(GeneralService);
 
-  currentRole = this.role ?? this.service.currentRole()
-
-  profile = this.service.getData(this.currentRole as string)
-  profileData = toSignal(this.profile);
+  readonly profileData = this.service.profileData;
+  readonly frontendSkills = computed(() => this.profileData()?.skills?.frontend ?? []);
+  readonly backendSkills = computed(() => this.profileData()?.skills?.backend ?? []);
 }

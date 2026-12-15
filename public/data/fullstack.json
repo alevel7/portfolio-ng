@@ -14,6 +14,13 @@
   },
   "projects": [
     {
+      "title": "Padijobs",
+      "website": "https://www.padijobs.com/",
+      "screenshot": "/images/padijobs.png",
+      "info": "Padijobs is a job portal web application. It manages job listings, applications, and user profiles.",
+      "techStack": "React | Tailwindcss | Nestjs | Redis | Typescript | Docker | AWS"
+    },
+    {
       "title": "Twikkie",
       "website": "https://twikkie.com/",
       "screenshot": "/images/twikkie.png",
@@ -51,11 +58,55 @@
   ],
   "experience": [
     {
+      "title": "Senior Backend Engineer and Project Lead",
+      "company": "Syrol Technologies",
+      "skillset": "Nodejs | Nestjs | Typescript | Docker | MySql",
+      "startDate": "February 2025",
+      "endDate": "May 2025",
+      "description": [
+        "Interface with the client to discuss and gather software requirements, estimate timelines and client expectations",
+        "Successfully led a team of four to develop and deploy two fully functional products for the client, which led to the company's public rating increasing and positive feedback from clients due to high satisfaction",
+        "Schedule and coordinate regular follow-up with the team while working on a product and ensure the development timeline is on track.",
+        "Document and report weekly progress to the company’s ceo and brainstorm on new opportunities"
+      ]
+    },
+    {
+      "title": "Senior Frontend Developer",
+      "company": "Twikkie - UK",
+      "skillset": "Angular | Angular Material | Typescript | Tailwindcss",
+      "startDate": "February 2025",
+      "endDate": "May 2025",
+      "description": [
+        "Maintaining the existing code base by adding new features as required by the business.",
+        "As a company focused on human resource applications, I understood the entire flow of the processes of various tasks carried out by human resources. With this, I was able to guide the team on important technical decisions and design implementations to deliver optimal and satisfactory user experience.",
+        "Refactored the code base, introduced TypeScript typings and leveraged lazy loading to improve application performance.",
+        "Optimized the API integration by leveraging NGXS to reduce api calls and hence speed up application interaction time.",
+        "Write unit tests to ensure code quality and detect bugs earlier.",
+        "Working with the backend developers to translate business requirements to logic and integrate with the services via APIs to power the company's mobile and web applications.",
+        "Restructured services and components to leverage new standalone features in Angular and Signals"
+      ]
+    },
+    {
+      "title": "Backend Developer",
+      "company": "Asterisk - Canada",
+      "skillset": "Nodejs | Typescript | Docker | Mongodb",
+      "startDate":"Nov 2024",
+      "endDate":"Feb 2025",
+      "description": [
+        "Worked with the UI/UX developers and translated the design into a functioning web application.",
+        "Designed the database leveraging standard database design principles to ensure proper storage and optimization.",
+        "Developed the APIs as per product requirements following the MVC architecture to ensure code reusability, modularity, and maintainability",
+        "Optimized the API by implementing pagination where required.",
+        "Documented the APIs for ease of use using Swagger and Postman.",
+        "Set up a continuous deployment process to speed up code to production."
+      ]
+    },
+    {
       "title": "Software Engineer II",
       "company": "kobo360",
       "skillset": "Angular | Reactjs | Nodejs | Typescript | Docker | Mongodb",
       "startDate":"Nov 2021",
-      "endDate":"Till date",
+      "endDate":"Nov 2024",
       "description": [
         " collaborate with stakeholders to image, design, develop, test, and launch software that impacts our customers and inspires my peers.",
         "Independently clarify technical requirements, assess development estimates, and apply broad range of design approaches. Review the code of other team members and provide constructive direction",
@@ -136,15 +187,15 @@
     "frontend": [
       {
         "name": "Angular",
-        "logo": "https://cdn.worldvectorlogo.com/logos/angular-icon.svg"
+        "logo": "https://icon.icepanel.io/Technology/svg/AngularJS.svg"
       },
       {
         "name": "React",
-        "logo": "https://cdn.worldvectorlogo.com/logos/react-1.svg"
+        "logo": "https://icon.icepanel.io/Technology/svg/React.svg"
       },
       {
         "name": "Javascript",
-        "logo": "https://cdn.worldvectorlogo.com/logos/logo-javascript.svg"
+        "logo": "https://icon.icepanel.io/Technology/svg/JavaScript.svg"
       },
       {
         "name": "Typescript",
@@ -190,7 +241,7 @@
       },
       {
         "name": "Postgres Db",
-        "logo": "https://cdn.worldvectorlogo.com/logos/postgresql.svg"
+        "logo": "https://icon.icepanel.io/Technology/svg/PostgresSQL.svg"
       },
       {
         "name": "Nodejs",

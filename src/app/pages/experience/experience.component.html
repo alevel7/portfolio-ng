@@ -1,23 +1,57 @@
-<section id="experience" class="experience-section">
-  <h2 class="section-title">Work Experience</h2>
-  <div class="experience-timeline">
-    @for (experience of experiences(); track $index) {
-    <div class="timeline-item">
-      <span class="timeline-dot"></span>
-      <div class="timeline-content">
-        <h3 class="job-title">{{experience.title}}</h3>
-        <p class="company-name">{{experience.company}}</p>
-        <p class="job-duration">{{experience.startDate}} - {{experience.endDate}}</p>
-        <ul class="job-responsibilities">
-          @for (responsibility of experience.description; track $index) {
-          <li>{{responsibility}}</li>
-          }
-        </ul>
-        <small><i>Skills: {{experience.skillset}}</i></small>
-      </div>
+<section id="experience" class="bg-surface-raised/70 py-16 md:py-24 border-b border-surface-border/70">
+  <div class="section-container max-w-5xl space-y-12">
+    <div class="space-y-2">
+      <p class="section-eyebrow">04 / Career</p>
+      @if (isSection()) {
+        <h2 class="section-heading">Work Experience</h2>
+      } @else {
+        <h1 class="section-heading">Work Experience</h1>
+      }
+      <p class="text-sm text-ink-muted max-w-xl">
+        Engineering leadership and product delivery across consulting, health-tech, HR platforms, and logistics.
+      </p>
     </div>
-    }
 
+    <ol class="relative border-l border-surface-border pl-6 sm:pl-9 space-y-8 list-none m-0">
+      @for (experience of experiences(); track experience.company + experience.title + experience.startDate; let isFirst = $first) {
+        <li class="relative">
+          <span
+            class="timeline-dot"
+            [class.timeline-dot-active]="isFirst"
+            aria-hidden="true"
+          ></span>
 
+          <article class="surface-card p-5 sm:p-7 space-y-4">
+            <header class="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
+              <div class="space-y-1">
+                <h3 class="text-lg sm:text-xl font-semibold text-ink-primary">
+                  {{ experience.title }}
+                </h3>
+                <p class="text-sm font-medium text-accent">
+                  {{ experience.company }}
+                </p>
+              </div>
+              <p class="inline-flex items-center self-start rounded-full border border-surface-border bg-surface-raised px-3 py-1 font-mono text-xs text-ink-secondary shrink-0">
+                {{ experience.startDate }} — {{ experience.endDate }}
+              </p>
+            </header>
+
+            <ul class="space-y-2 text-sm sm:text-[0.95rem] text-ink-secondary list-disc pl-5 m-0 leading-relaxed">
+              @for (responsibility of experience.description; track $index) {
+                <li>{{ responsibility }}</li>
+              }
+            </ul>
+
+            @if (splitSkills(experience.skillset).length) {
+              <ul class="flex flex-wrap gap-1.5 list-none m-0 p-0 pt-2 border-t border-surface-border/60" aria-label="Role skills">
+                @for (skill of splitSkills(experience.skillset); track skill) {
+                  <li class="tech-pill">{{ skill }}</li>
+                }
+              </ul>
+            }
+          </article>
+        </li>
+      }
+    </ol>
   </div>
 </section>

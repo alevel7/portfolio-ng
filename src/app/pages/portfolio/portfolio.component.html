@@ -1,20 +1,68 @@
-<section id="projects" class="projects-section">
-  <h2 class="my-10 md:mb-10 text-2xl md:text-5xl font-secondary text-center">Project Showcase</h2>
-  <div class="project-grid">
-
-    @for (project of profileData()?.projects; track $index) {
-      <div class="project-card">
-        <div class="project-image" style="background-image: url('{{project.screenshot}}');"></div>
-        <div class="project-content">
-          <h3 class="project-title">{{project.title}}</h3>
-          <p class="project-description">
-            {{project.info}}
-          </p>
-          <a href="{{project.website}}" class="project-link" target="_blank">View Project</a>
-        </div>
+<section id="projects" class="py-16 md:py-24 border-b border-surface-border/70">
+  <div class="section-container space-y-10">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+      <div class="space-y-2">
+        <p class="section-eyebrow">03 / Selected Work</p>
+        @if (isSection()) {
+          <h2 class="section-heading">Project Showcase</h2>
+        } @else {
+          <h1 class="section-heading">Project Showcase</h1>
+        }
       </div>
-    }
+      <p class="text-sm text-ink-muted max-w-md">
+        Real-world web applications built across HR tech, healthcare, aviation operations, and job marketplaces.
+      </p>
+    </div>
 
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      @for (project of profileData()?.projects; track project.title) {
+        <article class="project-card surface-card flex flex-col overflow-hidden">
+          <div class="aspect-video overflow-hidden bg-surface-raised border-b border-surface-border">
+            <img
+              [src]="project.screenshot"
+              [alt]="project.title + ' application screenshot'"
+              width="1600"
+              height="900"
+              loading="lazy"
+              class="project-image block size-full object-cover"
+            >
+          </div>
 
+          <div class="flex flex-1 flex-col justify-between gap-5 p-5 sm:p-6">
+            <div class="space-y-3">
+              <h3 class="text-xl font-semibold text-ink-primary tracking-tight">
+                {{ project.title }}
+              </h3>
+              <p class="text-sm text-ink-secondary leading-relaxed">
+                {{ project.info }}
+              </p>
+
+              @if (splitTags(project.techStack).length) {
+                <ul class="flex flex-wrap gap-1.5 list-none m-0 p-0 pt-1" aria-label="Technologies used">
+                  @for (tech of splitTags(project.techStack); track tech) {
+                    <li class="tech-pill">{{ tech }}</li>
+                  }
+                </ul>
+              }
+            </div>
+
+            <div class="pt-3 border-t border-surface-border/70">
+              <a
+                [href]="project.website"
+                target="_blank"
+                rel="noopener noreferrer"
+                [attr.aria-label]="'Visit ' + project.title + ' (opens in new tab)'"
+                class="inline-flex items-center gap-2 text-sm font-semibold text-accent hover:text-accent-hover transition-colors no-underline min-h-[36px]"
+              >
+                <span>Visit project</span>
+                <svg class="size-4" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 0 0 3 8.25v10.5A2.25 2.25 0 0 0 5.25 21h10.5A2.25 2.25 0 0 0 18 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+                </svg>
+              </a>
+            </div>
+          </div>
+        </article>
+      }
+    </div>
   </div>
 </section>

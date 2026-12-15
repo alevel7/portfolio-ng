@@ -11,4 +11,5 @@ import { NavigationComponent } from './component/navigation/navigation.component
 })
 export class AppComponent {
   title = 'kazeem-taiwo-portfolio';
+  readonly currentYear = new Date().getFullYear();
 }

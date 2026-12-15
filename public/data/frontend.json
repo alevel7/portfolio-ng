@@ -14,6 +14,13 @@
   },
   "projects": [
     {
+      "title": "Padijobs",
+      "website": "https://www.padijobs.com/",
+      "screenshot": "/images/padijobs.png",
+      "info": "Padijobs is a job portal web application. It manages job listings, applications, and user profiles.",
+      "techStack": "React | Tailwindcss | Nestjs | Redis | Typescript | Docker | AWS"
+    },
+    {
       "title": "Twikkie",
       "website": "https://twikkie.com/",
       "screenshot": "/images/twikkie.png",
@@ -50,6 +57,22 @@
     }
   ],
   "experience": [
+    {
+      "title": "Senior Frontend Developer",
+      "company": "Twikkie - UK",
+      "skillset": "Angular | Angular Material | Typescript | Tailwindcss",
+      "startDate": "February 2025",
+      "endDate": "May 2025",
+      "description": [
+        "Maintaining the existing code base by adding new features as required by the business.",
+        "As a company focused on human resource applications, I understood the entire flow of the processes of various tasks carried out by human resources. With this, I was able to guide the team on important technical decisions and design implementations to deliver optimal and satisfactory user experience.",
+        "Refactored the code base, introduced TypeScript typings and leveraged lazy loading to improve application performance.",
+        "Optimized the API integration by leveraging NGXS to reduce api calls and hence speed up application interaction time.",
+        "Write unit tests to ensure code quality and detect bugs earlier.",
+        "Working with the backend developers to translate business requirements to logic and integrate with the services via APIs to power the company's mobile and web applications.",
+        "Restructured services and components to leverage new standalone features in Angular and Signals"
+      ]
+    },
     {
       "title": "Software Engineer II",
       "company": "kobo360",
@@ -97,15 +120,15 @@
     "frontend": [
       {
         "name": "Angular",
-        "logo": "https://cdn.worldvectorlogo.com/logos/angular-icon.svg"
+        "logo": "https://icon.icepanel.io/Technology/svg/AngularJS.svg"
       },
       {
         "name": "React",
-        "logo": "https://cdn.worldvectorlogo.com/logos/react-1.svg"
+        "logo": "https://icon.icepanel.io/Technology/svg/React.svg"
       },
       {
         "name": "Javascript",
-        "logo": "https://cdn.worldvectorlogo.com/logos/javascript-1.svg"
+        "logo": "https://icon.icepanel.io/Technology/svg/JavaScript.svg"
       },
       {
         "name": "Typescript",

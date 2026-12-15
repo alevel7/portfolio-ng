@@ -1,7 +1,5 @@
-import { Component, computed, inject, Input, input, OnInit } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
+import { Component, computed, inject, input, signal } from '@angular/core';
 import { GeneralService } from '../../service/general.service';
-import { map, Observable, switchMap } from 'rxjs';
 
 @Component({
   selector: 'app-contact',
@@ -10,14 +8,26 @@ import { map, Observable, switchMap } from 'rxjs';
   templateUrl: './contact.component.html',
   styleUrl: './contact.component.scss'
 })
-export class ContactComponent{
-  @Input() role!: string | undefined;
-  service = inject(GeneralService);
+export class ContactComponent {
+  readonly role = input<string | undefined>();
+  readonly isSection = input(false);
+  private readonly service = inject(GeneralService);
 
-  currentRole = this.role ?? this.service.currentRole()
+  readonly profileData = this.service.profileData;
+  readonly socials = computed(() => this.profileData()?.socials);
+  readonly copiedEmail = signal(false);
 
-  profile =  this.service.getData(this.currentRole as string)
-  profileData = toSignal(this.profile);
-  socials = computed(() => this.profileData()?.socials);
+  async copyEmail(email: string): Promise<void> {
+    if (!email || typeof navigator === 'undefined' || !navigator.clipboard) {
+      return;
+    }
 
+    try {
+      await navigator.clipboard.writeText(email);
+      this.copiedEmail.set(true);
+      setTimeout(() => this.copiedEmail.set(false), 2500);
+    } catch {
+      this.copiedEmail.set(false);
+    }
+  }
 }
